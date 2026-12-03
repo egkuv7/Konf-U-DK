@@ -9,7 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as element_tree
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,7 +52,7 @@ class TestCli(unittest.TestCase):
         result = run_cli("-f", path)
         self.assertEqual(result.returncode, EXIT_OK)
         self.assertEqual(result.stderr, "")
-        root = ET.fromstring(result.stdout)
+        root = element_tree.fromstring(result.stdout)
         self.assertEqual(root.find("entry/A").text, "5")
 
     def test_long_key(self):
