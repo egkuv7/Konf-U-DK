@@ -8,7 +8,7 @@ import os
 import subprocess
 import sys
 import unittest
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as element_tree
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,7 +29,7 @@ def translate(name):
     )
     if result.returncode != EXIT_OK:
         raise AssertionError(result.stderr)
-    return ET.fromstring(result.stdout)
+    return element_tree.fromstring(result.stdout)
 
 
 def item_texts(root, path):
