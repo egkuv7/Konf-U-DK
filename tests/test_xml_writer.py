@@ -5,7 +5,7 @@
 """
 
 import unittest
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as element_tree
 
 from src.evaluator import evaluate_tree
 from src.parser import parse_config
@@ -14,7 +14,7 @@ from src.xml_writer import generate_xml
 
 def build_root(values):
     """Построить XML и разобрать его обратно в дерево элементов."""
-    return ET.fromstring(generate_xml(values))
+        return element_tree.fromstring(generate_xml(values))
 
 
 class TestDocument(unittest.TestCase):
@@ -142,7 +142,7 @@ class TestIntegration(unittest.TestCase):
         """Константа попадает в XML уже вычисленной."""
         text = '(def PORT 5432); [HOST => "localhost", PORT => ?{PORT}]'
         values = evaluate_tree(parse_config(text), {})
-        root = ET.fromstring(generate_xml(values))
+        root = element_tree.fromstring(generate_xml(values))
         self.assertEqual(root.find("entry/PORT").text, "5432")
         self.assertEqual(root.find("entry/HOST").text, "localhost")
 
